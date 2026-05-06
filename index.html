@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>案件管理系统</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">案</div>
+        <div>
+          <h1>CaseFlow</h1>
+          <p>案件管理系统</p>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-item active">总览</button>
+        <button class="nav-item">案件列表</button>
+        <button class="nav-item">客户管理</button>
+        <button class="nav-item">日程</button>
+        <button class="nav-item">文档中心</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="topbar card">
+        <div>
+          <h2>案件仪表盘</h2>
+          <span id="today"></span>
+        </div>
+        <button class="primary" id="newCaseBtn">+ 新建案件</button>
+      </header>
+
+      <section class="stats-grid">
+        <article class="card stat">
+          <p>进行中案件</p>
+          <h3 id="activeCount">0</h3>
+        </article>
+        <article class="card stat">
+          <p>待开庭</p>
+          <h3 id="hearingCount">0</h3>
+        </article>
+        <article class="card stat">
+          <p>本月结案</p>
+          <h3 id="closedCount">0</h3>
+        </article>
+        <article class="card stat">
+          <p>高优先级</p>
+          <h3 id="highPriorityCount">0</h3>
+        </article>
+      </section>
+
+      <section class="card section">
+        <div class="section-head">
+          <h3>案件列表</h3>
+          <input id="searchInput" type="search" placeholder="搜索案件名称 / 委托人 / 案号" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>案号</th>
+                <th>案件名称</th>
+                <th>委托人</th>
+                <th>负责人</th>
+                <th>状态</th>
+                <th>优先级</th>
+                <th>下次节点</th>
+              </tr>
+            </thead>
+            <tbody id="caseTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="caseDialog">
+    <form id="caseForm" method="dialog" class="dialog-form">
+      <h3>新建案件</h3>
+      <label>案号 <input name="id" required /></label>
+      <label>案件名称 <input name="title" required /></label>
+      <label>委托人 <input name="client" required /></label>
+      <label>负责人 <input name="owner" required /></label>
+      <label>状态
+        <select name="status">
+          <option>进行中</option>
+          <option>待开庭</option>
+          <option>已结案</option>
+        </select>
+      </label>
+      <label>优先级
+        <select name="priority">
+          <option>高</option>
+          <option selected>中</option>
+          <option>低</option>
+        </select>
+      </label>
+      <label>下次节点 <input type="date" name="nextDate" required /></label>
+      <menu>
+        <button value="cancel">取消</button>
+        <button class="primary" value="default">保存</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
